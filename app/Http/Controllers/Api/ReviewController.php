@@ -64,6 +64,11 @@ class ReviewController extends Controller
             'comment' => $data['comment'] ?? null,
         ]);
 
+        $averageRating = Review::where('restaurant_id', $order->restaurant_id)->avg('rating');
+        $order->restaurant()->update([
+            'rating' => $averageRating ? round((float) $averageRating, 2) : 0,
+        ]);
+
         return response()->json([
             'data' => new ReviewResource($review),
         ], 201);
