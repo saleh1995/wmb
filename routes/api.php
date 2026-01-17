@@ -15,6 +15,7 @@ Route::middleware('auth:sanctum')->group(function (): void {
 
     Route::get('/restaurants', [RestaurantController::class, 'index']);
     Route::get('/restaurants/{restaurant}/menus', [RestaurantController::class, 'menus']);
+    Route::get('/restaurants/{restaurant}/reviews', [RestaurantController::class, 'reviews']);
 
     Route::post('/orders', [OrderController::class, 'store']);
     Route::get('/orders', [OrderController::class, 'index']);

@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Review;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Carbon;
 
 class ReviewController extends Controller
 {
@@ -40,6 +41,19 @@ class ReviewController extends Controller
                 'message' => 'Review already submitted for this order.',
                 'code' => 'REVIEW_EXISTS',
             ], 409);
+        }
+
+        $cooldownCutoff = Carbon::now()->subMinutes(10);
+        $recentReview = Review::where('user_id', $request->user()->id)
+            ->where('created_at', '>=', $cooldownCutoff)
+            ->latest('created_at')
+            ->first();
+
+        if ($recentReview) {
+            return response()->json([
+                'message' => 'Please wait 10 minutes before submitting another review.',
+                'code' => 'REVIEW_COOLDOWN',
+            ], 429);
         }
 
         $review = Review::create([

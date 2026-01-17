@@ -71,10 +71,34 @@ curl http://localhost:8000/api/restaurants \
   -H "Accept: application/json"
 ```
 
+Search by name, cuisine, or location:
+
+```bash
+curl "http://localhost:8000/api/restaurants?q=sushi" \
+  -H "Authorization: Bearer <token>" \
+  -H "Accept: application/json"
+```
+
 ### GET /api/restaurants/{restaurant}/menus
 
 ```bash
 curl http://localhost:8000/api/restaurants/1/menus \
+  -H "Authorization: Bearer <token>" \
+  -H "Accept: application/json"
+```
+
+Search menu items by name or description:
+
+```bash
+curl "http://localhost:8000/api/restaurants/1/menus?q=burger" \
+  -H "Authorization: Bearer <token>" \
+  -H "Accept: application/json"
+```
+
+### GET /api/restaurants/{restaurant}/reviews
+
+```bash
+curl http://localhost:8000/api/restaurants/1/reviews \
   -H "Authorization: Bearer <token>" \
   -H "Accept: application/json"
 ```
@@ -208,6 +232,10 @@ curl -X POST http://localhost:8000/api/reviews \
   -H "Content-Type: application/json" \
   -d '{"order_id":1,"restaurant_id":1,"rating":5,"comment":"Great food!"}'
 ```
+
+Notes:
+- One review per order.
+- Review submissions are limited to one every 10 minutes per user.
 
 ## Dev simulator
 
